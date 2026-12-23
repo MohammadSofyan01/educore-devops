@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">Course Catalog</h1>
+
+<form method="post" action="/courses/add" class="bg-slate-900 border border-slate-800 rounded-xl p-5 mb-8 grid grid-cols-1 md:grid-cols-6 gap-3">
+  <input name="code" placeholder="Code (CS-401)" required class="bg-slate-950 border border-slate-700 rounded px-3 py-2 text-sm" />
+  <input name="title" placeholder="Course Title" required class="bg-slate-950 border border-slate-700 rounded px-3 py-2 text-sm md:col-span-2" />
+  <input name="instructor" placeholder="Instructor" required class="bg-slate-950 border border-slate-700 rounded px-3 py-2 text-sm" />
+  <input name="credits" type="number" min="1" max="5" value="3" class="bg-slate-950 border border-slate-700 rounded px-3 py-2 text-sm" />
+  <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 rounded font-medium text-sm">Add Course</button>
+</form>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  {% for c in courses %}
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+    <div class="flex justify-between items-center mb-2">
+      <span class="text-xs font-mono bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded">{{ c.code }}</span>
+      <span class="text-xs text-slate-400">{{ c.credits }} Cr. Hrs</span>
+    </div>
+    <h2 class="font-bold text-lg">{{ c.title }}</h2>
+    <p class="text-sm text-slate-400 mt-1">Instructor: {{ c.instructor }}</p>
+  </div>
+  {% else %}
+  <p class="text-slate-500 col-span-3">No courses added yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

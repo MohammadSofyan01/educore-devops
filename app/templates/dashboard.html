@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">Academic Analytics Dashboard</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+    <p class="text-slate-400 text-xs uppercase">Total Students</p>
+    <p class="text-3xl font-bold text-indigo-400 mt-1">{{ total_students }}</p>
+  </div>
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+    <p class="text-slate-400 text-xs uppercase">Active Courses</p>
+    <p class="text-3xl font-bold text-emerald-400 mt-1">{{ total_courses }}</p>
+  </div>
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+    <p class="text-slate-400 text-xs uppercase">Enrollments</p>
+    <p class="text-3xl font-bold text-amber-400 mt-1">{{ total_enrollments }}</p>
+  </div>
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+    <p class="text-slate-400 text-xs uppercase">Average GPA</p>
+    <p class="text-3xl font-bold text-sky-400 mt-1">{{ avg_gpa }}</p>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+    <h2 class="text-sm font-semibold text-slate-300 mb-4">Students by Department</h2>
+    <canvas id="deptChart"></canvas>
+  </div>
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+    <h2 class="text-sm font-semibold text-slate-300 mb-4">Grade Distribution</h2>
+    <canvas id="gradeChart"></canvas>
+  </div>
+</div>
+
+<script>
+  new Chart(document.getElementById('deptChart'), {
+    type: 'bar',
+    data: {
+      labels: {{ dept_labels | tojson }},
+      datasets: [{ label: 'Students', data: {{ dept_values | tojson }}, backgroundColor: '#6366f1' }]
+    },
+    options: { plugins: { legend: { display: false } } }
+  });
+
+  new Chart(document.getElementById('gradeChart'), {
+    type: 'doughnut',
+    data: {
+      labels: {{ grade_labels | tojson }},
+      datasets: [{ data: {{ grade_values | tojson }}, backgroundColor: ['#10b981','#3b82f6','#f59e0b','#f97316','#ef4444'] }]
+    }
+  });
+</script>
+{% endblock %}

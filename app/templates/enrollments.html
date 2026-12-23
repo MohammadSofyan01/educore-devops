@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">Enrollments & Grading</h1>
+
+<form method="post" action="/enrollments/add" class="bg-slate-900 border border-slate-800 rounded-xl p-5 mb-8 grid grid-cols-1 md:grid-cols-4 gap-3">
+  <select name="student_id" required class="bg-slate-950 border border-slate-700 rounded px-3 py-2 text-sm">
+    <option value="">Select Student...</option>
+    {% for s in students %}<option value="{{ s.id }}">{{ s.roll_no }} - {{ s.name }}</option>{% endfor %}
+  </select>
+  <select name="course_id" required class="bg-slate-950 border border-slate-700 rounded px-3 py-2 text-sm">
+    <option value="">Select Course...</option>
+    {% for c in courses %}<option value="{{ c.id }}">{{ c.code }} - {{ c.title }}</option>{% endfor %}
+  </select>
+  <select name="grade" class="bg-slate-950 border border-slate-700 rounded px-3 py-2 text-sm">
+    <option value="">Pending Grade</option>
+    <option value="A">A (4.0)</option><option value="B">B (3.0)</option>
+    <option value="C">C (2.0)</option><option value="D">D (1.0)</option><option value="F">F (0.0)</option>
+  </select>
+  <button type="submit" class="bg-amber-600 hover:bg-amber-500 rounded font-medium text-sm">Enroll Student</button>
+</form>
+
+<div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+  <table class="w-full text-sm text-left">
+    <thead class="bg-slate-800 text-slate-300 uppercase text-xs">
+      <tr><th class="px-4 py-3">Student</th><th class="px-4 py-3">Course</th><th class="px-4 py-3">Grade</th><th class="px-4 py-3">GPA Pts</th></tr>
+    </thead>
+    <tbody class="divide-y divide-slate-800">
+      {% for e in enrollments %}
+      <tr class="hover:bg-slate-800/50">
+        <td class="px-4 py-3">{{ e.student.name }} ({{ e.student.roll_no }})</td>
+        <td class="px-4 py-3">{{ e.course.code }} - {{ e.course.title }}</td>
+        <td class="px-4 py-3 font-bold">{{ e.grade or "Pending" }}</td>
+        <td class="px-4 py-3 text-sky-400">{{ e.grade_point if e.grade_point is not none else "-" }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">No enrollments yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
