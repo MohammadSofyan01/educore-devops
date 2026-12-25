@@ -1,5 +1,7 @@
 # EduCore - Student & Course Management System
 
+**Project Status:** Active Development — Shayan Arif
+
 A multi-module web application built with **FastAPI**, **SQLAlchemy (SQLite)**, **Jinja2**, **Tailwind CSS**, and **Chart.js**, deployed to **Microsoft Azure App Service** via **Jenkins** and **GitHub Actions** CI/CD pipelines.
 
 ## Features
