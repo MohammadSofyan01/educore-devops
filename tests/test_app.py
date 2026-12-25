@@ -7,6 +7,7 @@ def test_health_check():
     res = client.get("/health")
     assert res.status_code == 200
     assert res.json()["status"] == "healthy"
+    # assert 1 == 2  # Intentional failure for Scenario B (Failed Build)
 
 def test_dashboard_loads():
     res = client.get("/")
